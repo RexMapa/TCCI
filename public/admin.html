@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>TCCI · Testimonials admin</title>
+  <link rel="icon" href="/assets/img/favicon1.png"><link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <header><a href="/" class="brand"><img src="/assets/img/logo1.png" alt="TCCI"><span>Website admin<small>Testimonials</small></span></a><nav><a href="/testimonials" target="_blank" rel="noopener">View website ↗</a><button id="logout" hidden>Sign out</button></nav></header>
+  <main>
+    <section id="login-panel" class="login panel">
+      <p class="eyebrow">TCCI ADMIN</p><h1>Welcome back.</h1><p>Sign in to manage your client stories.</p>
+      <form id="login-form"><label for="password">Admin password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="512"><button type="submit" class="primary">Sign in</button></form>
+      <p class="hint">Use the ADMIN_PASSWORD you set in Vercel.</p>
+    </section>
+    <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+    <section id="dashboard" hidden>
+      <div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Your client stories.</h1><p>Add a photo or video, tell their story, and publish when ready.</p></div><button id="new" class="primary">+ New testimonial</button></div>
+      <div class="layout">
+        <section class="panel editor"><h2 id="editor-title">New testimonial</h2>
+          <form id="testimonial-form">
+            <input id="testimonial-id" type="hidden">
+            <label for="client-name">Client name</label><input id="client-name" required maxlength="120" autocomplete="off">
+            <div class="fields"><div><label for="destination">Destination / program</label><input id="destination" maxlength="120" placeholder="e.g. Canada YCP"></div><div><label for="year">Year</label><input id="year" type="number" min="2000" max="2100" required></div></div>
+            <label for="description">Testimonial / details</label><textarea id="description" rows="5" maxlength="2000" placeholder="Their experience, interview date, or other details"></textarea>
+            <label for="media">Photo or video</label><select id="media"><option value="">Text only — no media</option></select>
+            <div id="media-preview"></div>
+            <div class="upload-box"><label for="file">Upload new media</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"><p class="hint">JPG, PNG, WebP up to 10 MB. MP4 or WebM up to 100 MB.</p><button type="button" id="upload">Upload selected file</button><button type="button" id="refresh-media">Refresh media</button><progress id="progress" max="100" value="0" hidden aria-label="Upload progress"></progress><p id="upload-status" role="status" aria-live="polite"></p></div>
+            <label class="checkbox"><input id="published" type="checkbox"> Published on the testimonials page</label>
+            <p class="hint">Uncheck to hide the story. Uploaded files have public URLs, even before a story is published.</p>
+            <div class="actions"><button type="submit" class="primary">Save testimonial</button><button type="button" id="cancel">Clear editor</button></div>
+          </form>
+        </section>
+        <section class="panel collection"><div class="list-heading"><h2>Testimonials <span id="count"></span></h2><button id="refresh">Refresh</button></div><label for="search" class="sr-only">Search testimonials</label><input id="search" type="search" placeholder="Search name, destination, or year"><div id="items"></div></section>
+      </div>
+    </section>
+  </main>
+  <footer>TCCI documents clearing Services · Admin access only</footer>
+  <script type="module" src="/assets/js/admin.bundle.js"></script>
+</body>
+</html>
